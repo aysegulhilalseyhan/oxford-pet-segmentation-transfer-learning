@@ -1,0 +1,29 @@
+project:
+  name: pet_foreground_segmentation_integrity_checked
+  output_dir: runs_integrity_checked
+
+data:
+  root: "./data"
+  image_size: 224
+  validation_fraction: 0.10
+  split_seed: 2026
+  ignore_index: 255
+
+training:
+  batch_size: 16
+  max_epochs: 20
+  num_workers: 0
+  mixed_precision: true
+  encoder_lr: 0.0001
+  decoder_lr: 0.001
+  weight_decay: 0.0001
+  seeds: [11, 23, 42]
+  early_stopping_patience: 0
+
+experiments:
+  random: false
+  imagenet: true
+
+inference:
+  threshold: 0.5
+  cpu_latency_repeats: 30

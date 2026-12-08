@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="460" viewBox="0 0 1500 460" role="img" aria-labelledby="title desc">
+<title id="title">Pet foreground segmentation project pipeline</title>
+<desc id="desc">The Oxford-IIIT Pet dataset is audited and split into train, validation, and untouched test sets. Paired preprocessing feeds random or ImageNet initialized ResNet18 U-Net models. Validation selects checkpoints; held-out test evaluation produces metrics, predictions, failure examples, and compute measurements.</desc>
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#35566f"/></marker>
+ <style>
+ .t{font:700 25px Arial,sans-serif;fill:#18364d}.b{stroke:#315b7d;stroke-width:2;rx:14}.a{fill:#e3f0fb}.b2{fill:#edf4fa}.c{fill:#e1f3e7}.d{fill:#fff0d8}.l{font:700 16px Arial,sans-serif;fill:#18364d;text-anchor:middle}.s{font:13px Arial,sans-serif;fill:#476175;text-anchor:middle}.flow{fill:none;stroke:#35566f;stroke-width:3;marker-end:url(#arr)}.note{font:14px Arial,sans-serif;fill:#536b7b}
+ </style>
+</defs>
+<rect width="1500" height="460" fill="#fff"/>
+<text x="750" y="44" text-anchor="middle" class="t">Pet foreground segmentation workflow</text>
+<path class="flow" d="M205 205 L245 205"/><path class="flow" d="M430 205 L470 205"/><path class="flow" d="M655 205 L695 205"/><path class="flow" d="M880 205 L920 205"/><path class="flow" d="M1105 205 L1145 205"/>
+<rect class="b a" x="25" y="145" width="180" height="120"/>
+<text x="115" y="183" class="l">Oxford-IIIT Pet</text><text x="115" y="207" class="s">RGB image + trimap</text><text x="115" y="230" class="s">pet / background / ignore</text>
+<rect class="b b2" x="245" y="145" width="185" height="120"/>
+<text x="337" y="183" class="l">Audit + split</text><text x="337" y="207" class="s">official trainval / test</text><text x="337" y="230" class="s">breed-stratified validation</text>
+<rect class="b b2" x="470" y="145" width="185" height="120"/>
+<text x="562" y="183" class="l">Preprocess</text><text x="562" y="207" class="s">224 × 224 paired resize</text><text x="562" y="230" class="s">train-only augmentation</text>
+<rect class="b c" x="695" y="145" width="185" height="120"/>
+<text x="787" y="183" class="l">Controlled training</text><text x="787" y="207" class="s">random / ImageNet fine-tuned</text><text x="787" y="230" class="s">frozen-encoder ablation planned</text>
+<rect class="b c" x="920" y="145" width="185" height="120"/>
+<text x="1012" y="183" class="l">Validate</text><text x="1012" y="207" class="s">masked mIoU / Dice</text><text x="1012" y="230" class="s">select best checkpoint</text>
+<rect class="b d" x="1145" y="145" width="185" height="120"/>
+<text x="1237" y="183" class="l">Held-out evaluation</text><text x="1237" y="207" class="s">after validation selection</text><text x="1237" y="230" class="s">errors, latency, results</text>
+<path d="M340 310 L340 350 L1237 350 L1237 270" fill="none" stroke="#7f9aab" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="790" y="380" class="note" text-anchor="middle">The official test set remains untouched until model settings and checkpoint rules are fixed.</text>
+<text x="750" y="425" class="note" text-anchor="middle">Save split manifest, configs, per-epoch logs, checkpoints, predictions, and summary tables for reproducibility.</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+<title id="title">ResNet18 U-Net-style pet segmentation architecture</title>
+<desc id="desc">ResNet18 encoder downsamples an RGB image to 7 by 7 features. A four-level decoder upsamples to a one-channel 224 by 224 pet foreground mask. Dashed links show U-Net skip concatenations.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#35566f"/></marker>
+  <marker id="skipArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#d18a38"/></marker>
+  <style>
+    .title{font:700 26px Arial,sans-serif;fill:#18364d}.subtitle{font:15px Arial,sans-serif;fill:#536b7b}
+    .box{stroke:#315b7d;stroke-width:2;rx:12}.input{fill:#f1f4f7}.encoder{fill:#dceeff}.bottleneck{fill:#c6dcf5}.decoder{fill:#e1f3e7}.output{fill:#fff0d8}
+    .label{font:700 15px Arial,sans-serif;fill:#18364d;text-anchor:middle}.shape{font:13px Arial,sans-serif;fill:#37566c;text-anchor:middle}
+    .flow{fill:none;stroke:#35566f;stroke-width:3;marker-end:url(#arrow)}.skip{fill:none;stroke:#d18a38;stroke-width:2.5;stroke-dasharray:8 6;marker-end:url(#skipArrow)}
+    .legend{font:14px Arial,sans-serif;fill:#394f60}.note{font:13px Arial,sans-serif;fill:#647785}
+  </style>
+</defs>
+<rect width="1400" height="620" fill="#ffffff"/>
+<text x="700" y="42" text-anchor="middle" class="title">ResNet18 U-Net-style segmentation model</text>
+<text x="700" y="69" text-anchor="middle" class="subtitle">Same encoder-decoder architecture in both runs; only encoder initialization changes.</text>
+<!-- Feature flow -->
+<path class="flow" d="M165 155 L205 155"/>
+<path class="flow" d="M365 155 C390 155 395 230 405 245"/>
+<path class="flow" d="M565 245 C590 245 595 320 605 335"/>
+<path class="flow" d="M765 335 C790 335 795 410 805 425"/>
+<path class="flow" d="M965 425 C980 445 985 485 985 495"/>
+<path class="flow" d="M1075 495 C1110 485 1115 425 1115 415"/>
+<path class="flow" d="M1115 375 L1115 345"/>
+<path class="flow" d="M1115 275 L1115 255"/>
+<path class="flow" d="M1205 155 L1230 155"/>
+<!-- Skip concatenations -->
+<path class="skip" d="M965 425 C1010 425 1030 415 1030 415"/>
+<path class="skip" d="M765 335 C900 335 930 315 1030 315"/>
+<path class="skip" d="M565 245 C780 245 870 215 1030 215"/>
+<path class="skip" d="M365 155 C650 155 820 115 1030 115"/>
+<!-- Nodes -->
+<rect class="box input" x="15" y="120" width="150" height="70"/>
+<text x="90" y="148" class="label">Input image</text><text x="90" y="171" class="shape">3 × 224 × 224</text>
+<rect class="box encoder" x="205" y="120" width="160" height="70"/>
+<text x="285" y="148" class="label">ResNet18 stem</text><text x="285" y="171" class="shape">64 × 112 × 112</text>
+<rect class="box encoder" x="405" y="210" width="160" height="70"/>
+<text x="485" y="238" class="label">Layer 1</text><text x="485" y="261" class="shape">64 × 56 × 56</text>
+<rect class="box encoder" x="605" y="300" width="160" height="70"/>
+<text x="685" y="328" class="label">Layer 2</text><text x="685" y="351" class="shape">128 × 28 × 28</text>
+<rect class="box encoder" x="805" y="390" width="160" height="70"/>
+<text x="885" y="418" class="label">Layer 3</text><text x="885" y="441" class="shape">256 × 14 × 14</text>
+<rect class="box bottleneck" x="985" y="460" width="180" height="70"/>
+<text x="1075" y="488" class="label">Layer 4 bottleneck</text><text x="1075" y="511" class="shape">512 × 7 × 7</text>
+<rect class="box decoder" x="1030" y="380" width="170" height="70"/>
+<text x="1115" y="408" class="label">Decoder stage 14²</text><text x="1115" y="431" class="shape">256 channels</text>
+<rect class="box decoder" x="1030" y="280" width="170" height="70"/>
+<text x="1115" y="308" class="label">Decoder stage 28²</text><text x="1115" y="331" class="shape">128 channels</text>
+<rect class="box decoder" x="1030" y="180" width="170" height="70"/>
+<text x="1115" y="208" class="label">Decoder stage 56²</text><text x="1115" y="231" class="shape">64 channels</text>
+<rect class="box decoder" x="1030" y="80" width="170" height="70"/>
+<text x="1115" y="108" class="label">Decoder stage 112²</text><text x="1115" y="131" class="shape">64 channels</text>
+<rect class="box output" x="1230" y="120" width="155" height="70"/>
+<text x="1307" y="148" class="label">Foreground logits</text><text x="1307" y="171" class="shape">1 × 224 × 224</text>
+<!-- Legend -->
+<path class="flow" d="M435 565 L500 565"/><text x="510" y="570" class="legend">encoder/decoder flow</text>
+<path class="skip" d="M730 565 L795 565"/><text x="805" y="570" class="legend">skip-feature concatenation</text>
+<text x="700" y="600" text-anchor="middle" class="note">Each decoder stage upsamples, concatenates the matching encoder feature map, and applies two 3×3 convolutions.</text>
+</svg>

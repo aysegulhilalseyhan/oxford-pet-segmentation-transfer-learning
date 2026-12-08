@@ -1,0 +1,24 @@
+# Dataset and downloaded weights
+data/
+*.tar
+*.zip
+*.pt
+*.pth
+
+# Run artifacts
+runs/
+reports/generated/
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.DS_Store
+
+# Local experiment outputs, report source/PDFs (paper includes student identifiers), and packaging artifacts
+runs_integrity_checked/
+reports/
+*.egg-info/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+
