@@ -8,7 +8,7 @@ Research project comparing random versus ImageNet initialization of a ResNet18 e
 - Full audit and a post-hoc integrity sensitivity analysis are complete. Fourteen source trimaps have no pet pixels; 23 cross-split near-duplicate candidates were identified and visually reviewed. These are disclosed rather than silently corrected.
 - The frozen-encoder ablation is complete. Its macro-image test mIoU is 0.966663 ± 0.000309, compared with 0.972674 ± 0.000431 for ImageNet fine-tuning and 0.894130 ± 0.002006 for random initialization.
 - TensorBoard scalar events have been exported from CSV histories for all nine completed runs and verified (six tags, 20 epochs per tag). This did not retrain any model.
-- The Sections 1–11 final paper is submitted separately. This public repository contains the implementation, configuration, and documentation; it excludes the paper and large run artifacts.
+- The final Sections 1–11 paper is available as a separate submission. This public repository provides the runnable source, experiment configurations, measured result tables, and selected visual outputs. It excludes the raw dataset and large model checkpoints.
 - See [current measured status](docs/PROJECT_STATUS.md) and [research plan / instructor-rubric mapping](docs/RESEARCH_PLAN_TR.md).
 
 ## Measured test results
@@ -23,11 +23,41 @@ Mean ± standard deviation across seeds 11, 23, and 42 on one fixed official spl
 
 The fine-tuned model exceeds random initialization by +0.0785 macro-image mIoU and the frozen encoder by +0.0060 on average.
 
+## Visual results
+
+The figures below come from the completed experiment outputs. Training curves cover all nine runs (three configurations × three seeds). The failure gallery shows low-IoU held-out examples for the ImageNet fine-tuned seed-11 model; it is a qualitative illustration and does not replace the aggregate metrics.
+
+### Learning curves
+
+![Training loss and validation mIoU for nine runs](docs/figures/training_curves.jpg)
+
+### Held-out failure examples
+
+![Held-out error gallery for ImageNet fine-tuned seed 11](docs/figures/error_gallery_imagenet_seed11.jpg)
+
+### Single-image comparison demo
+
+![Ground truth and random versus ImageNet fine-tuned prediction](docs/figures/inference_comparison_leonberger6.jpg)
+
+This is one illustrative held-out example, not the aggregate test result. The figure reports trimap-aware IoU/Dice for the two seed-11 models.
+
+### Dataset annotation audit
+
+![Oxford-IIIT Pet image, trimap classes, and overlay](docs/figures/trimap_audit_examples.jpg)
+
+Dataset images and annotations in these derived figures are from Oxford-IIIT Pet, © the dataset creators, licensed under CC BY-SA 4.0.
+
 ## Project pipeline and model
 
 ![Pet segmentation pipeline](docs/pipeline.svg)
 
 ![ResNet18 U-Net-style architecture](docs/model_architecture.svg)
+
+## Downloadable measured outputs
+
+- [Per-run official test metrics, all nine runs](docs/results/test_metrics_by_run.csv)
+- [Quantitative pixel-error summary by configuration](docs/results/error_analysis_by_configuration.csv)
+- [Test subgroup metrics](docs/results/test_subgroup_metrics.csv)
 
 ## Contents
 
@@ -58,11 +88,11 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-Dataset files are not included in this repository. The YAML configurations use the portable default `./data`; set `data.root` to the Oxford-IIIT Pet folder containing `images/` and `annotations/trimaps/`. For the Colab demo, use the Drive folder shared with the instructor and set `DATA_ROOT` in the notebook. On Apple Silicon, verify that PyTorch selects MPS before starting training; otherwise it may use CPU and be much slower.
+Dataset files are not included in this repository. The Oxford-IIIT Pet release is about 800 MB and is available from the [official Oxford VGG dataset page](https://www.robots.ox.ac.uk/~vgg/data/pets/) under CC BY-SA 4.0. For the instructor’s Colab run, the project owner can share the existing Drive dataset folder directly with the instructor’s Google account; there is no need to upload a second copy. The notebook currently expects `/content/drive/MyDrive/dataset` with `images/` and `annotations/trimaps/`. If the shared folder appears under a different name/path in the instructor’s Drive, change `DATA_ROOT` in the notebook setup cell. The YAML configurations use portable `./data`; set `data.root` to a local Oxford-IIIT Pet folder for local runs.
 
 ## Reproduce or inspect the completed experiments
 
-The original project workspace contains all nine completed runs and held-out test results, but model checkpoints and run artifacts are intentionally excluded from this public source repository. The final paper and Colab notebook contain the measured results. Reproducing training requires the dataset and can take several hours; do not launch it just to view the saved report outputs.
+The source repository includes the measured CSV tables and figures above. Checkpoints, per-epoch logs, prediction caches, and the raw dataset are excluded to keep the public repository manageable. Reproducing training requires the dataset and can take several hours; the README results are the already measured outputs, so training is not needed just to inspect them.
 
 ```bash
 python scripts/smoke_check.py
@@ -148,7 +178,7 @@ Report only measured results. Distinguish macro-image mIoU from pooled-pixel mIo
 
 ## Project report
 
-The final Sections 1–11 project paper is submitted separately from this public source repository. It contains the complete three-configuration results, literature comparison, dataset audit, error analysis, limitations, and reproducibility details. The report title page links to this repository and to the team Colab notebook.
+The final Sections 1–11 project paper is submitted separately and contains the full literature comparison, dataset audit, experimental interpretation, error analysis, limitations, and reproducibility details. It links to this repository and to the team Colab notebook. The notebook link is viewable; access to the owner’s Drive dataset must be granted separately to the instructor.
 
 ## Primary references
 
