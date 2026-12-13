@@ -6,7 +6,7 @@ A reproducible Oxford-IIIT Pet foreground-segmentation study. A ResNet18 encoder
 
 [Open PetImageSegmentation_Final in Google Colab](https://colab.research.google.com/github/aysegulhilalseyhan/oxford-pet-segmentation-transfer-learning/blob/main/PetImageSegmentation_Final.ipynb)
 
-The notebook is English throughout. It never trains by default. When all nine best checkpoints from the ProjectCode ZIP are available, it recomputes the held-out evaluation; otherwise it loads the saved metrics and shows the saved inference evidence. The fixed manifest is checked in at data/split_manifest.csv. A fresh Colab CPU runtime was verified on 13 December 2026: all notebook cells completed, and the dataset downloaded and fixed split validated. The nine-checkpoint ZIP was not mounted in that run, so checkpoint-based evaluation/inference and instructor-specific Drive permissions remain unverified.
+The English notebook never trains by default. In Colab, setup mounts Google Drive and loads `AysegulHilalSeyhan_ProjectCode.zip` from `/content/drive/MyDrive/` by default. If the archive is in a Shared Drive or another folder, set `PROJECT_CODE_ZIP_PATH` to its mounted path before running setup. The loader checks that all nine `best.pt` files are present before using the ZIP. The fixed manifest is `data/split_manifest.csv`. The existing clean Colab run verified environment, dataset acquisition, split, EDA, and saved outputs, but it did not include the checkpoint ZIP. The updated Drive loader, live checkpoint inference, checkpoint-based test recomputation, and instructor-specific permissions are **not yet verified**.
 
 ## Research question and measured results
 
@@ -51,13 +51,13 @@ Minimum package requirements are listed in requirements.txt and pyproject.toml. 
 
 ## Checkpoints and run instructions
 
-The submission code ZIP contains the nine best-validation checkpoints, per-epoch CSV histories, completion metadata, one verified TensorBoard event file per run, the fixed split manifest, measured tables, and required figures. It excludes duplicate latest checkpoints, prediction probability caches, raw data, Python caches, and temporary files. Keep the extracted project at its root so the paths below resolve.
+The submission code ZIP contains the final notebook, nine best-validation checkpoints, per-epoch CSV histories, completion metadata, one TensorBoard event file per run, the fixed split manifest, measured tables, and figures. It excludes duplicate latest checkpoints, prediction probability caches, raw data, Python caches, and temporary files. Upload the ZIP to Drive as `My Drive/AysegulHilalSeyhan_ProjectCode.zip`, or set `PROJECT_CODE_ZIP_PATH` to its mounted Shared Drive path. For files shared by another account, add a Drive shortcut to My Drive or use the actual mounted Shared Drive path. Colab mounts Drive and verifies the nine checkpoints before switching to the packaged project.
 
 Inspect the two-sample pipeline without training:
 
     python scripts/smoke_check.py
 
-Recompute held-out metrics from the nine existing best checkpoints (requires the dataset and extracted checkpoints):
+The final notebook recomputes held-out metrics from the nine existing best checkpoints after it loads the Drive ZIP. It never starts training. The equivalent local command requires the dataset and extracted checkpoints:
 
     python scripts/evaluate_test.py --config configs/checkpoint2.yaml --device auto
 
@@ -73,7 +73,7 @@ The paper's paired illustrative demo uses run imagenet_seed11, seed 11, with a v
 
 TensorBoard scalar event export is complete for all nine histories, six scalar tags and 20 epoch steps per run. It was reconstructed from CSV histories and did not retrain or alter any model. Event logs and detailed local histories are in the submission code ZIP.
 
-The existing event dashboard and project scripts have been checked locally on the project Mac. A fresh setup was tested in a temporary virtual environment on that Mac. A fresh Colab CPU run completed all notebook cells on 13 December 2026. The runtime used the saved metric tables and inference figure because the nine-checkpoint ZIP was not mounted; checkpoint loading and instructor-specific Drive access remain unverified.
+The existing event dashboard and project scripts were checked locally. The fresh Colab CPU run completed the prior notebook version, using saved metric tables and a saved inference figure because the nine-checkpoint ZIP was absent. The current Drive-mount and ZIP-loading changes have not yet been run in Colab. Live checkpoint inference, recomputed held-out metrics, and instructor-specific Drive access remain unverified.
 
 ## Team contributions
 
