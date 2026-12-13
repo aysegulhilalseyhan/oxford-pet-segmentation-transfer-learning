@@ -16,15 +16,15 @@
 - TensorBoard event files were reconstructed from CSV histories for all nine runs and verified locally (six tags, 20 epoch steps). No model was retrained during export.
 - Inference: local CLI demo and paired seed-11 comparison are saved. The report's paired demo checkpoint is runs/imagenet_seed11/best.pt, selected by validation mIoU (0.972872).
 - Runtime evidence: six random/fine-tuned runs took about 3.5 hours on Apple MPS; three frozen runs ran on CPU separately. No comparable total nine-run duration is reported.
-- Final notebook: English, loads saved artifacts, uses fixed split, never trains by default; it recomputes test metrics when all nine supplied checkpoints are found, otherwise displays saved metrics. It has no personal Drive path dependency. It checks existing dataset locations and otherwise uses TorchVision acquisition.
+- Final notebook: English, fixed split, no default training. Colab setup mounts Drive and loads the ZIP from `/content/drive/MyDrive/AysegulHilalSeyhan_ProjectCode.zip`; set `PROJECT_CODE_ZIP_PATH` for a Shared Drive or alternate folder. It validates all nine best checkpoints, then the evaluation cell recomputes held-out metrics and the inference cell runs `imagenet_seed11/best.pt`. This updated Drive loader has not yet been executed in Colab.
 
 ## Handoff status
 
 - Public GitHub repository: verified public and contains the source, documentation, compact result tables, figures, and final notebook link.
 - ProjectCode ZIP: includes all source files, nine best checkpoints, per-run CSV histories and metadata, TensorBoard events, split manifest, result tables, audit outputs, and figures. Raw dataset and temporary/cached files excluded.
 - Dataset: excluded from ZIP. Notebook can use a shared folder already available to the instructor or download through TorchVision if no copy is available.
-- Colab: clean CPU runtime execution completed on 13 December 2026; all notebook cells ran without code errors, the dataset auto-downloaded, and the fixed split was validated. The nine-checkpoint ZIP was not mounted, so checkpoint-based test recomputation/inference and instructor-specific Drive access remain unverified.
-- Checkpoint sharing: weights are inside the ProjectCode ZIP; instructor access depends on delivery of that ZIP. No separate Drive share permission was verified.
+- Colab: the earlier clean CPU run validated environment, dataset acquisition, fixed split, and notebook cells. It did not have the ProjectCode ZIP. The newly configured Drive mount/ZIP path, actual checkpoint loading, checkpoint-based evaluation, and `imagenet_seed11` live inference remain NOT VERIFIED.
+- Checkpoint sharing: the updated 521 MiB ProjectCode ZIP is local and in the public repository package metadata, but it was not found in Drive. Upload and professor-specific Drive permission are NOT VERIFIED.
 - Separate computer: clean local environment check is recorded only on the project Mac.
 - Video/presentation assets: not included in this technical audit. Do not report video as complete.
 - Optional integrity-aware retraining: not evaluated and remains future work.
