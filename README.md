@@ -6,7 +6,7 @@ A reproducible Oxford-IIIT Pet foreground-segmentation study. A ResNet18 encoder
 
 [Open PetImageSegmentation_Final in Google Colab](https://colab.research.google.com/github/aysegulhilalseyhan/oxford-pet-segmentation-transfer-learning/blob/main/PetImageSegmentation_Final.ipynb)
 
-The notebook is English throughout. It never trains by default. When all nine best checkpoints from the ProjectCode ZIP are available, it recomputes the held-out evaluation; otherwise it loads the saved metrics and shows the saved inference evidence. The fixed manifest is checked in at data/split_manifest.csv. Colab access and source-repository visibility are public; an instructor-specific runtime and any shared Drive folder have not been tested from the instructor's account.
+The notebook is English throughout. It never trains by default. When all nine best checkpoints from the ProjectCode ZIP are available, it recomputes the held-out evaluation; otherwise it loads the saved metrics and shows the saved inference evidence. The fixed manifest is checked in at data/split_manifest.csv. A fresh Colab CPU runtime was verified on 13 December 2026: all notebook cells completed, and the dataset downloaded and fixed split validated. The nine-checkpoint ZIP was not mounted in that run, so checkpoint-based evaluation/inference and instructor-specific Drive permissions remain unverified.
 
 ## Research question and measured results
 
@@ -73,7 +73,7 @@ The paper's paired illustrative demo uses run imagenet_seed11, seed 11, with a v
 
 TensorBoard scalar event export is complete for all nine histories, six scalar tags and 20 epoch steps per run. It was reconstructed from CSV histories and did not retrain or alter any model. Event logs and detailed local histories are in the submission code ZIP.
 
-The existing event dashboard and project scripts have been checked locally on the project Mac. A fresh setup was tested in a temporary virtual environment on that Mac. A separate computer and an instructor-owned Colab runtime have not been tested.
+The existing event dashboard and project scripts have been checked locally on the project Mac. A fresh setup was tested in a temporary virtual environment on that Mac. A fresh Colab CPU run completed all notebook cells on 13 December 2026. The runtime used the saved metric tables and inference figure because the nine-checkpoint ZIP was not mounted; checkpoint loading and instructor-specific Drive access remain unverified.
 
 ## Team contributions
 
