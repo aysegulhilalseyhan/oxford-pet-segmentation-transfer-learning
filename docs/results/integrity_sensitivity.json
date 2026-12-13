@@ -1,0 +1,94 @@
+{
+  "analysis": "Post-hoc sensitivity on existing saved test predictions; no checkpoint or threshold was changed.",
+  "not_primary_result": true,
+  "official_test_images": 3669,
+  "candidate_test_images_excluded": 23,
+  "single_class_or_missing_foreground_test_masks_excluded": 7,
+  "excluded_test_images_union": 30,
+  "remaining_test_images": 3639,
+  "excluded_test_ids": [
+    "Abyssinian_99",
+    "Bombay_82",
+    "British_Shorthair_271",
+    "British_Shorthair_278",
+    "Egyptian_Mau_20",
+    "Egyptian_Mau_219",
+    "Egyptian_Mau_6",
+    "Persian_259",
+    "german_shorthaired_19",
+    "german_shorthaired_20",
+    "german_shorthaired_3",
+    "great_pyrenees_89",
+    "japanese_chin_199",
+    "japanese_chin_20",
+    "japanese_chin_200",
+    "japanese_chin_78",
+    "japanese_chin_81",
+    "japanese_chin_85",
+    "japanese_chin_88",
+    "keeshond_27",
+    "keeshond_47",
+    "keeshond_7",
+    "keeshond_97",
+    "keeshond_99",
+    "leonberger_1",
+    "leonberger_2",
+    "newfoundland_2",
+    "saint_bernard_60",
+    "saint_bernard_78",
+    "wheaten_terrier_195"
+  ],
+  "per_run": [
+    {
+      "config": "random",
+      "seed": 11,
+      "remaining_test_images": 3639,
+      "macro_image_mIoU": 0.8927553188922456
+    },
+    {
+      "config": "random",
+      "seed": 23,
+      "remaining_test_images": 3639,
+      "macro_image_mIoU": 0.8968214002743402
+    },
+    {
+      "config": "random",
+      "seed": 42,
+      "remaining_test_images": 3639,
+      "macro_image_mIoU": 0.8947190669314766
+    },
+    {
+      "config": "imagenet",
+      "seed": 11,
+      "remaining_test_images": 3639,
+      "macro_image_mIoU": 0.9736511788216546
+    },
+    {
+      "config": "imagenet",
+      "seed": 23,
+      "remaining_test_images": 3639,
+      "macro_image_mIoU": 0.9744663454825502
+    },
+    {
+      "config": "imagenet",
+      "seed": 42,
+      "remaining_test_images": 3639,
+      "macro_image_mIoU": 0.9737822045768707
+    }
+  ],
+  "summary": [
+    {
+      "config": "imagenet",
+      "remaining_test_images": 3639,
+      "macro_image_mIoU_mean": 0.9739665762936918,
+      "macro_image_mIoU_sd": 0.00043774292539295364
+    },
+    {
+      "config": "random",
+      "remaining_test_images": 3639,
+      "macro_image_mIoU_mean": 0.8947652620326875,
+      "macro_image_mIoU_sd": 0.0020334342728463516
+    }
+  ],
+  "imagenet_minus_random_macro_image_mIoU": 0.0792013142610043
+}
