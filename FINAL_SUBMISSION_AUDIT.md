@@ -80,7 +80,7 @@ Precision/recall and error-rate summaries also match the saved result CSVs to th
 - Notebook JSON parse and Python compilation: **PASS**, 26 cells / 11 code cells; four code cells have saved visual outputs. Full notebook execution remains unverified.
 - Fixed split manifest counts: **PASS**, 3,312 train / 368 validation / 3,669 test.
 - Saved metric values versus expected paper values: **PASS**, all three configurations.
-- Paper structure/numbering: **PASS**, 17 pages, 11 main sections, figures 1–7 and tables 1–10 in sequence.
+- Paper structure/numbering/cross-references: **PASS**, 17 pages, 11 main sections, figures 1–7 and tables 1–10 in sequence; all in-text figure/table references resolve, and all 13 IEEE citations match cited reference entries.
 - Model training: **not run**, per instruction.
 - Fresh Google Colab runtime and instructor permissions: **not run / NOT VERIFIED**.
 
