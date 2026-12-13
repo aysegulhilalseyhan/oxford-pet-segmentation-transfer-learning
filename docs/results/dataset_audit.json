@@ -1,0 +1,91 @@
+{
+  "official_pairs": 7349,
+  "trainval_pool": 3680,
+  "official_test": 3669,
+  "breed_count": 37,
+  "min_per_breed": 184,
+  "max_per_breed": 200,
+  "checked_pairs": 7349,
+  "mask_values_observed": [
+    1,
+    2,
+    3
+  ],
+  "species_image_counts": {
+    "cat": 2371,
+    "dog": 4978
+  },
+  "image_mode_counts": {
+    "RGB": 7346,
+    "RGBA": 3
+  },
+  "image_resolution_counts_top10": {
+    "500x375": 1424,
+    "500x333": 1069,
+    "375x500": 511,
+    "333x500": 509,
+    "300x225": 261,
+    "500x334": 250,
+    "500x332": 185,
+    "334x500": 151,
+    "500x335": 97,
+    "332x500": 91
+  },
+  "image_width_range": [
+    114,
+    3264
+  ],
+  "image_height_range": [
+    103,
+    2606
+  ],
+  "image_aspect_ratio_min_mean_max": [
+    0.42,
+    1.1721727086414602,
+    2.5641025641025643
+  ],
+  "corrupt_image_count": 0,
+  "corrupt_image_ids": [],
+  "corrupt_mask_count": 0,
+  "corrupt_mask_ids": [],
+  "exact_duplicate_group_count": 0,
+  "exact_duplicate_groups": [],
+  "masks_missing_pet_id1": 14,
+  "masks_missing_background_id2": 0,
+  "single_class_masks": 14,
+  "single_class_mask_ids": [
+    "saint_bernard_108",
+    "Egyptian_Mau_162",
+    "Egyptian_Mau_165",
+    "Egyptian_Mau_196",
+    "leonberger_18",
+    "miniature_pinscher_14",
+    "saint_bernard_15",
+    "Egyptian_Mau_20",
+    "japanese_chin_199",
+    "keeshond_7",
+    "Persian_259",
+    "saint_bernard_60",
+    "saint_bernard_78",
+    "wheaten_terrier_195"
+  ],
+  "masks_missing_pet_id1_ids": [
+    "saint_bernard_108",
+    "Egyptian_Mau_162",
+    "Egyptian_Mau_165",
+    "Egyptian_Mau_196",
+    "leonberger_18",
+    "miniature_pinscher_14",
+    "saint_bernard_15",
+    "Egyptian_Mau_20",
+    "japanese_chin_199",
+    "keeshond_7",
+    "Persian_259",
+    "saint_bernard_60",
+    "saint_bernard_78",
+    "wheaten_terrier_195"
+  ],
+  "masks_missing_background_id2_ids": [],
+  "unlisted_jpg_files": 41,
+  "unlisted_trimap_files": 41
+}
