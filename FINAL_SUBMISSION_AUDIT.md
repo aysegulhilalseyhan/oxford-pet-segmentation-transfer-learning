@@ -33,7 +33,7 @@ This is **not yet a complete four-file Classroom submission**. The instructor’
 | Conclusion, lessons learned, prioritized future work | PASS | Paper separates measured findings from optional integrity-aware retraining and other future work. |
 | First-page Colab and video links; instructor access to notebook, data, checkpoint | PARTIAL | Public GitHub repository and notebook source are present, and the paper links to Colab. The notebook route is not an instructor-runtime test. Dataset download/shared-folder access and delivery/access to the checkpoint ZIP have not been verified with the instructor. No fake video link was added. |
 | Presentation video, one-page poster, 15–20-slide PowerPoint, presentation ZIP, combined project ZIP | MISSING / DEFERRED | Not created in this technical audit, as explicitly requested. HW4 still requires these items and the combined `NameSurname_Project.zip` before final Classroom submission. |
-| ProjectCode ZIP contents and clean extraction | PASS | `AysegulHilalSeyhan_ProjectCode.zip` is 521,588,254 bytes (about 497 MiB), 137 files. ZIP integrity and extraction passed. It has nine best checkpoints, histories, logs, code, configs, fixed and integrity manifests, tables, predictions, figures, README, requirements, and checkpoint instructions. No raw dataset, `latest.pt`, cache, `.pyc`, or `.DS_Store` is included. |
+| ProjectCode ZIP contents and clean extraction | PASS | `AysegulHilalSeyhan_ProjectCode.zip` is 521,588,422 bytes (about 497 MiB), 137 files. ZIP integrity and extraction passed. It has nine best checkpoints, histories, logs, code, configs, fixed and integrity manifests, tables, predictions, figures, README, requirements, and checkpoint instructions. No raw dataset, `latest.pt`, cache, `.pyc`, or `.DS_Store` is included. |
 
 ## Existing and created artifacts
 
@@ -77,7 +77,7 @@ Precision/recall and error-rate summaries also match the saved result CSVs to th
 - Extraction to a new temporary directory, all 137 members present/non-empty: **PASS**.
 - Forbidden raw-data/cache/latest-checkpoint scan: **PASS**, zero forbidden entries.
 - Best checkpoints / histories / TensorBoard event files: **PASS**, 9 / 9 / 9.
-- Notebook JSON parse and Python compilation: **PASS**, 26 cells / 11 code cells; four code cells have saved visual outputs. Full notebook execution remains unverified.
+- Notebook JSON parse, Python compilation, and runtime dataset-path propagation: **PASS**, 26 cells / 11 code cells; four code cells have saved visual outputs. Full notebook execution remains unverified.
 - Fixed split manifest counts: **PASS**, 3,312 train / 368 validation / 3,669 test.
 - Saved metric values versus expected paper values: **PASS**, all three configurations.
 - Paper structure/numbering/cross-references: **PASS**, 17 pages, 11 main sections, figures 1–7 and tables 1–10 in sequence; all in-text figure/table references resolve, and all 13 IEEE citations match cited reference entries.
