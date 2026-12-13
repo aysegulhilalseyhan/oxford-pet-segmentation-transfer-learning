@@ -17,7 +17,7 @@
 <rect class="b b2" x="470" y="145" width="185" height="120"/>
 <text x="562" y="183" class="l">Preprocess</text><text x="562" y="207" class="s">224 × 224 paired resize</text><text x="562" y="230" class="s">train-only augmentation</text>
 <rect class="b c" x="695" y="145" width="185" height="120"/>
-<text x="787" y="183" class="l">Controlled training</text><text x="787" y="207" class="s">random / ImageNet fine-tuned</text><text x="787" y="230" class="s">frozen-encoder ablation planned</text>
+<text x="787" y="183" class="l">Controlled training</text><text x="787" y="207" class="s">random / ImageNet fine-tuned</text><text x="787" y="230" class="s">frozen-encoder ablation complete</text>
 <rect class="b c" x="920" y="145" width="185" height="120"/>
 <text x="1012" y="183" class="l">Validate</text><text x="1012" y="207" class="s">masked mIoU / Dice</text><text x="1012" y="230" class="s">select best checkpoint</text>
 <rect class="b d" x="1145" y="145" width="185" height="120"/>
