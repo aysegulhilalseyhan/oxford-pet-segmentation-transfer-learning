@@ -1,4 +1,3 @@
-Warning: f was declared with const; use let for reassignable variables.
 # Project status — Oxford-IIIT Pet foreground segmentation
 
 **Audit date:** 13 December 2026  
@@ -24,7 +23,7 @@ Warning: f was declared with const; use let for reassignable variables.
 - Public GitHub repository: verified public and contains the source, documentation, compact result tables, figures, and final notebook link.
 - ProjectCode ZIP: includes all source files, nine best checkpoints, per-run CSV histories and metadata, TensorBoard events, split manifest, result tables, audit outputs, and figures. Raw dataset and temporary/cached files excluded.
 - Dataset: excluded from ZIP. Notebook can use a shared folder already available to the instructor or download through TorchVision if no copy is available.
-- Colab: the notebook's public GitHub Colab URL can be opened; clean execution with the instructor's Colab runtime/permissions was not tested.
+- Colab: clean CPU runtime execution completed on 13 December 2026; all notebook cells ran without code errors, the dataset auto-downloaded, and the fixed split was validated. The nine-checkpoint ZIP was not mounted, so checkpoint-based test recomputation/inference and instructor-specific Drive access remain unverified.
 - Checkpoint sharing: weights are inside the ProjectCode ZIP; instructor access depends on delivery of that ZIP. No separate Drive share permission was verified.
 - Separate computer: clean local environment check is recorded only on the project Mac.
 - Video/presentation assets: not included in this technical audit. Do not report video as complete.
