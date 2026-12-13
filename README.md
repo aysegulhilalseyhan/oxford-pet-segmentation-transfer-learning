@@ -1,189 +1,97 @@
-# Oxford-IIIT Pet Foreground Segmentation
+# Pet Image Segmentation with Pretrained Convolutional Networks
 
-Research project comparing random versus ImageNet initialization of a ResNet18 encoder in a U-Net-style foreground segmentation model. The target is the pet mask, not breed classification.
+A reproducible Oxford-IIIT Pet foreground-segmentation study. A ResNet18 encoder and U-Net-style decoder are evaluated under three controlled settings: random initialization, ImageNet fine-tuning, and an ImageNet encoder frozen during decoder training. The task predicts pet versus background; it does not classify breed.
 
-## Current project state
+## Final notebook
 
-- All three configurations are complete: random initialization, ImageNet fine-tuned, and ImageNet frozen; each has three seeds (11, 23, 42) and held-out test evaluation.
-- Full audit and a post-hoc integrity sensitivity analysis are complete. Fourteen source trimaps have no pet pixels; 23 cross-split near-duplicate candidates were identified and visually reviewed. These are disclosed rather than silently corrected.
-- The frozen-encoder ablation is complete. Its macro-image test mIoU is 0.966663 ± 0.000309, compared with 0.972674 ± 0.000431 for ImageNet fine-tuning and 0.894130 ± 0.002006 for random initialization.
-- TensorBoard scalar events have been exported from CSV histories for all nine completed runs and verified (six tags, 20 epochs per tag). This did not retrain any model.
-- The final Sections 1–11 paper is available as a separate submission. This public repository provides the runnable source, experiment configurations, measured result tables, and selected visual outputs. It excludes the raw dataset and large model checkpoints.
-- See [current measured status](docs/PROJECT_STATUS.md) and [research plan / instructor-rubric mapping](docs/RESEARCH_PLAN_TR.md).
+[Open PetImageSegmentation_Final in Google Colab](https://colab.research.google.com/github/aysegulhilalseyhan/oxford-pet-segmentation-transfer-learning/blob/main/PetImageSegmentation_Final.ipynb)
 
-## Measured test results
+The notebook is English throughout. It never trains by default. When all nine best checkpoints from the ProjectCode ZIP are available, it recomputes the held-out evaluation; otherwise it loads the saved metrics and shows the saved inference evidence. The fixed manifest is checked in at data/split_manifest.csv. Colab access and source-repository visibility are public; an instructor-specific runtime and any shared Drive folder have not been tested from the instructor's account.
 
-Mean ± standard deviation across seeds 11, 23, and 42 on one fixed official split. The primary metric is macro-image mIoU; Dice is pooled over valid test pixels. These are descriptive results, not a significance test or external-generalization claim.
+## Research question and measured results
 
-| Configuration | Macro-image mIoU | Pet Dice |
+Does ImageNet initialization improve segmentation under a matched architecture, data split, augmentation, loss, optimizer, and training budget? Nine completed runs cover three configurations and seeds 11, 23, and 42. All use the same official test set; each checkpoint was selected by validation macro-image mIoU.
+
+| Configuration | Macro-image test mIoU | Pooled pet Dice |
 |---|---:|---:|
-| Random initialization | 0.8941 ± 0.0020 | 0.9286 ± 0.0014 |
-| ImageNet pretrained, fine-tuned | 0.9727 ± 0.0004 | 0.9825 ± 0.0001 |
-| ImageNet pretrained, frozen encoder | 0.9667 ± 0.0003 | 0.9787 ± 0.0003 |
+| Random initialization | 0.894130 ± 0.002006 | 0.928557 ± 0.001438 |
+| ImageNet fine-tuned | 0.972674 ± 0.000431 | 0.982476 ± 0.000097 |
+| ImageNet frozen encoder | 0.966663 ± 0.000309 | 0.978702 ± 0.000262 |
 
-The fine-tuned model exceeds random initialization by +0.0785 macro-image mIoU and the frozen encoder by +0.0060 on average.
+These are mean ± sample standard deviation across three seeds on one fixed split. The +0.0785 fine-tuned versus random mIoU difference and +0.0060 fine-tuned versus frozen difference are descriptive, not statistical significance results or external-generalization claims.
 
-## Visual results
+## Dataset, license, and integrity
 
-The figures below come from the completed experiment outputs. Training curves cover all nine runs (three configurations × three seeds). The failure gallery shows low-IoU held-out examples for the ImageNet fine-tuned seed-11 model; it is a qualitative illustration and does not replace the aggregate metrics.
+The project uses Oxford-IIIT Pet (7,349 official image/trimap pairs, 37 breeds; 3,680 trainval IDs and 3,669 official test IDs). The dataset contains 2,371 cats and 4,978 dogs. The official source provides image and annotation downloads under CC BY-SA 4.0; original image rights remain with their respective owners. Consult the [Oxford VGG dataset page](https://www.robots.ox.ac.uk/~vgg/data/pets/) for the dataset terms.
 
-### Learning curves
+The full audit decoded every official image/mask pair and found no corrupt items, dimension mismatch, or exact image duplicates. Fourteen source trimaps contain no pet-labelled ID-1 pixels; 23 reviewed cross-split perceptual-hash candidates are similarity candidates, not confirmed leakage. The original split and primary scores were preserved. The separately reported sensitivity analysis re-scores saved predictions after a post-hoc exclusion of 30 unique test images; it is not integrity-aware retraining.
 
-![Training loss and validation mIoU for nine runs](docs/figures/training_curves.jpg)
+Trimap mapping is ID 1 = pet, ID 2 = background, ID 3 = ignored uncertain boundary. Images are resized bilinearly and masks with nearest-neighbour interpolation. Training flips and rotations are synchronized between image and mask.
 
-### Held-out failure examples
+## Repository contents
 
-![Held-out error gallery for ImageNet fine-tuned seed 11](docs/figures/error_gallery_imagenet_seed11.jpg)
+- data/split_manifest.csv: fixed official train/validation/test assignments.
+- src/petseg/: data loading, ResNet18 U-Net-style model, losses, metrics, training, evaluation, and visualization.
+- configs/: experiment settings, including all three configurations and seeds.
+- scripts/: dataset audit, training, held-out evaluation, sensitivity/subgroup/error analysis, TensorBoard export, and CLI inference.
+- docs/results/: audit, integrity-sensitivity, per-run test, subgroup, and error-summary artifacts.
+- docs/figures/: saved learning curves, audit panels, error gallery, and measured inference comparison.
+- runs/: local histories, best and latest checkpoints, TensorBoard logs, test predictions, and outputs. Raw dataset is not stored here.
 
-### Single-image comparison demo
+## Install and dataset access
 
-![Ground truth and random versus ImageNet fine-tuned prediction](docs/figures/inference_comparison_leonberger6.jpg)
+The raw dataset is deliberately excluded from this repository and code ZIP. Oxford-IIIT Pet is about 800 MB. In Colab, the notebook first searches for a standard dataset folder; set DATA_ROOT_OVERRIDE to a dataset folder already shared with the instructor to avoid another download. Otherwise it uses TorchVision's OxfordIIITPet downloader, which skips acquisition when its local copy already exists. The notebook does not rely on the project owner's personal Drive path.
 
-This is one illustrative held-out example, not the aggregate test result. The figure reports trimap-aware IoU/Dice for the two seed-11 models.
+For a local environment:
 
-### Dataset annotation audit
+    python -m pip install --upgrade pip
+    python -m pip install -e .
 
-![Oxford-IIIT Pet image, trimap classes, and overlay](docs/figures/trimap_audit_examples.jpg)
+Minimum package requirements are listed in requirements.txt and pyproject.toml. Local paths are configurable in the YAML file. The notebook uses the Colab runtime's installed torch/torchvision and installs the remaining project dependencies.
 
-Dataset images and annotations in these derived figures are from Oxford-IIIT Pet, © the dataset creators, licensed under CC BY-SA 4.0.
+## Checkpoints and run instructions
 
-## Project pipeline and model
+The submission code ZIP contains the nine best-validation checkpoints, per-epoch CSV histories, completion metadata, one verified TensorBoard event file per run, the fixed split manifest, measured tables, and required figures. It excludes duplicate latest checkpoints, prediction probability caches, raw data, Python caches, and temporary files. Keep the extracted project at its root so the paths below resolve.
 
-![Pet segmentation pipeline](docs/pipeline.svg)
+Inspect the two-sample pipeline without training:
 
-![ResNet18 U-Net-style architecture](docs/model_architecture.svg)
+    python scripts/smoke_check.py
 
-## Downloadable measured outputs
+Recompute held-out metrics from the nine existing best checkpoints (requires the dataset and extracted checkpoints):
 
-- [Per-run official test metrics, all nine runs](docs/results/test_metrics_by_run.csv)
-- [Quantitative pixel-error summary by configuration](docs/results/error_analysis_by_configuration.csv)
-- [Test subgroup metrics](docs/results/test_subgroup_metrics.csv)
+    python scripts/evaluate_test.py --config configs/checkpoint2.yaml --device auto
 
-## Contents
+Single-image inference from the validation-selected fine-tuned seed-11 checkpoint:
 
-- `src/petseg/`: data handling, model, loss, metrics, training, evaluation, and visualization.
-- `configs/default.yaml`: original, completed primary experiment.
-- `configs/checkpoint2.yaml`: same setup plus the frozen-encoder ablation.
-- `scripts/audit_dataset.py`: official file, dimension, and trimap audit.
-- `scripts/run_experiments.py`: resumable training from a YAML experiment configuration.
-- `scripts/evaluate_test.py`: held-out evaluation; supports evaluating one additional configuration without removing prior summary rows.
-- `scripts/analyze_integrity_sensitivity.py`: post-hoc analysis on already saved predictions.
-- `scripts/analyze_test_subgroups.py`: label-defined species, pet-area, and trimap-boundary analysis from cached test predictions; no retraining.
-- `scripts/analyze_error_types.py`: per-image FPR/FNR, trimap-adjacent, and interior error rates from cached predictions; no retraining.
-- `scripts/check_near_duplicates.py`: perceptual-hash candidate generation for visual review.
-- `scripts/create_integrity_checked_split.py`: writes a separately labeled alternative manifest; it does not train a model.
-- `scripts/demo_predict.py`: offline one-image prediction, binary mask, overlay, and probability preview.
-- `scripts/demo_compare.py`: side-by-side comparison of saved random and ImageNet checkpoints for one image; optional trimap metrics.
-- `scripts/export_tensorboard_logs.py`: reconstruct TensorBoard scalar events from completed CSV histories without retraining.
-- `scripts/generate_error_gallery.py`, `scripts/generate_figures.py`, `scripts/measure_latency.py`: qualitative and efficiency analysis.
-- `runs/`: runtime histories, checkpoints, predictions, and figures generated locally; excluded from this public repository because of size.
-- `runs_integrity_checked/`: optional alternative split manifest; excluded from this public repository and not used for training.
+    python scripts/demo_predict.py --image /path/to/image.jpg --config configs/checkpoint2.yaml --model imagenet --seed 11
 
-## Setup
+Training is not required to inspect the saved results. The nine completed checkpoints use at most 20 epochs each. The six primary random/fine-tuned runs took about 3.5 hours total on the project Mac using Apple MPS. The three frozen-encoder runs ran on CPU and are separate; their comparable elapsed runtime was not retained, so no total nine-run duration is claimed.
 
-From the project root in the PyCharm terminal:
+The paper's paired illustrative demo uses run imagenet_seed11, seed 11, with a validation-selected best mIoU of 0.972872. The checkpoint is runs/imagenet_seed11/best.pt. Architecture is ResNet18 U-Net-style; preprocessing is RGB to 224 × 224 with bilinear image resize, ImageNet normalization, and probability threshold 0.5. This run was not chosen by test performance.
 
-```bash
-python -m pip install --upgrade pip
-python -m pip install -e .
-```
+## TensorBoard and saved evidence
 
-Dataset files are not included in this repository. The Oxford-IIIT Pet release is about 800 MB and is available from the [official Oxford VGG dataset page](https://www.robots.ox.ac.uk/~vgg/data/pets/) under CC BY-SA 4.0. For the instructor’s Colab run, the project owner can share the existing Drive dataset folder directly with the instructor’s Google account; there is no need to upload a second copy. The notebook currently expects `/content/drive/MyDrive/dataset` with `images/` and `annotations/trimaps/`. If the shared folder appears under a different name/path in the instructor’s Drive, change `DATA_ROOT` in the notebook setup cell. The YAML configurations use portable `./data`; set `data.root` to a local Oxford-IIIT Pet folder for local runs.
+TensorBoard scalar event export is complete for all nine histories, six scalar tags and 20 epoch steps per run. It was reconstructed from CSV histories and did not retrain or alter any model. Event logs and detailed local histories are in the submission code ZIP.
 
-## Reproduce or inspect the completed experiments
+The existing event dashboard and project scripts have been checked locally on the project Mac. A fresh setup was tested in a temporary virtual environment on that Mac. A separate computer and an instructor-owned Colab runtime have not been tested.
 
-The source repository includes the measured CSV tables and figures above. Checkpoints, per-epoch logs, prediction caches, and the raw dataset are excluded to keep the public repository manageable. Reproducing training requires the dataset and can take several hours; the README results are the already measured outputs, so training is not needed just to inspect them.
+## Team contributions
 
-```bash
-python scripts/smoke_check.py
-python scripts/generate_figures.py
-```
+- Ayşegül Hilal Seyhan: project design and coordination; collaborative dataset EDA, image/trimap inspection, audit, and preprocessing; model architecture and implementation; training and evaluation across configurations and seeds; quantitative, qualitative, and error analysis; report integration and local inference demo.
+- Sara Jonuzanj: collaborative dataset EDA, visualizations, and image/trimap inspection; dataset documentation and preprocessing review; literature and reference review; review of reported results.
 
-The smoke check processes two samples and does not train. When runs are executed locally, `runs/` contains per-epoch histories, checkpoints, per-run metrics, aggregate metrics, saved predictions, and figures. This directory is ignored by Git due to its size.
+The paper contains the fuller member/evidence table. Contributions are not assigned percentages.
 
-After running the nine experiment configurations and generating per-epoch CSV histories, recreate TensorBoard scalar logs by installing the declared dependency and exporting from CSV. This export step itself does not train or modify checkpoints:
+## Limitations and disclosure
 
-```bash
-python -m pip install tensorboard
-python scripts/export_tensorboard_logs.py --config configs/checkpoint2.yaml
-tensorboard --logdir runs
-```
+Results come from one official split, one compact architecture, three seeds per configuration, 224 × 224 inputs, and a fixed 0.5 threshold. No statistical significance test, external dataset evaluation, or architecture benchmark is claimed. The post-hoc sensitivity analysis is not a retrained integrity-aware split. That optional retraining has not been evaluated.
 
-The event files generated from the completed runs were verified locally for all nine runs. Run histories and event files are not included in this public repository; recreate them after running the experiments.
+AI assistance supported planning, coding, debugging, analysis scripting, and language editing. Project authors reviewed the source code, saved outputs, claims, and references and remain responsible for them.
 
-## Frozen-encoder ablation
-
-The frozen encoder has ImageNet weights, but its parameters and BatchNorm running statistics remain fixed while the decoder is trained. The three seeds and official test evaluation are complete. The experiment isolates the added value of fine-tuning compared with using pretrained features as a fixed representation.
-
-In the PyCharm terminal, confirm the selected interpreter reports MPS:
-
-```bash
-python -c "import torch; print(torch.backends.mps.is_available())"
-```
-
-To reproduce the completed ablation, run only this configuration:
-
-```bash
-python scripts/run_experiments.py --config configs/checkpoint2.yaml --only imagenet_frozen --device mps
-```
-
-This uses the same original split and seeds 11, 23, and 42. Completed seed folders are skipped and an interrupted run resumes from its latest epoch checkpoint. It does not retrain `random` or `imagenet`.
-
-To regenerate the frozen test rows and refresh the training-curve figure:
-
-```bash
-python scripts/evaluate_test.py --config configs/checkpoint2.yaml --only imagenet_frozen --device mps
-python scripts/generate_figures.py --config configs/checkpoint2.yaml
-```
-
-These commands reproduce results already present in `runs/`; the frozen evaluation is complete. The alternative integrity-aware manifest is a separate optional robustness retraining and must not be presented as already measured.
-
-## One-image demo
-
-```bash
-python scripts/demo_predict.py --image "/path/to/cat_or_dog.jpg" --model imagenet --seed 11
-```
-
-The script saves a four-panel preview and a binary mask under `runs/demo_output/`. This is an offline prototype rather than a deployed web/mobile application.
-
-To compare the two saved seed-11 checkpoints on the same image and show trimap-aware IoU/Dice:
-
-```bash
-python scripts/demo_compare.py \
-  --image "$PET_DATA_ROOT/images/leonberger_6.jpg" \
-  --mask "$PET_DATA_ROOT/annotations/trimaps/leonberger_6.png" \
-  --seed 11 \
-  --output runs/figures/comparison_demo_leonberger6.png
-```
-
-The report includes this measured example and labels it as illustrative; full-test metrics remain the aggregate evidence.
-
-To view model errors separately from known annotation and near-duplicate concerns:
-
-```bash
-python scripts/generate_error_gallery.py --model imagenet --seed 11 --count 8 --exclude-integrity-flags
-```
-
-## Data and method
-
-Oxford-IIIT Pet trimap values are mapped as 1=pet, 2=background, 3=uncertain boundary. Boundary pixels are ignored in loss and pixel metrics. Images are resized bilinearly; masks use nearest-neighbor interpolation. Training flips and rotations use identical geometry for image and mask. The main split uses the official trainval/test lists, a breed-stratified 90/10 train/validation split with seed 2026, and the official held-out test IDs.
-
-## Colab notebook
-
-Team notebook: [Open the Google Colab notebook](https://colab.research.google.com/drive/1fuCh06n_fNnW108IA45UKpjSMA2nYx6J). Its sharing setting is **Anyone with the link — Viewer**. The setup cell mounts the signed-in Google Drive and expects the dataset at `/content/drive/MyDrive/dataset` (with `images/` and `annotations/trimaps/`). This is the project owner's Drive path; the instructor must have the dataset folder shared with their account and available at that path, or the notebook path must be changed. Notebook link access is verified; dataset availability in the instructor's account is not.
-
-## Interpretation and disclosure
-
-Report only measured results. Distinguish macro-image mIoU from pooled-pixel mIoU, disclose the annotation and near-duplicate findings, and label the separate integrity-aware retraining **Not yet evaluated**. Results are descriptive across three seeds on one fixed split, not a statistical significance test or a guarantee of real-world generalization. Cite Oxford-IIIT Pet, U-Net, ResNet, TorchVision/ImageNet weights, other sources actually used, and disclose AI assistance and team contributions in the paper.
-
-## Project report
-
-The final Sections 1–11 project paper is submitted separately and contains the full literature comparison, dataset audit, experimental interpretation, error analysis, limitations, and reproducibility details. It links to this repository and to the team Colab notebook. The notebook link is viewable; access to the owner’s Drive dataset must be granted separately to the instructor.
-
-## Primary references
+## References
 
 - Parkhi et al., “Cats and Dogs,” CVPR 2012.
 - Ronneberger et al., “U-Net: Convolutional Networks for Biomedical Image Segmentation,” MICCAI 2015.
 - He et al., “Deep Residual Learning for Image Recognition,” CVPR 2016.
-- Oxford VGG, [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), CC BY-SA 4.0.
-- TorchVision, [ResNet18 model documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html).
+- Oxford Visual Geometry Group, [Oxford-IIIT Pet dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+- TorchVision, [OxfordIIITPet](https://docs.pytorch.org/vision/main/generated/torchvision.datasets.OxfordIIITPet.html) and [ResNet18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html).
